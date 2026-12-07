@@ -14,25 +14,25 @@ class Playlist:
     
     def __init__(self):
         # Parameters:
-
+        #   none
         # Side effects:
-
+        #   sets up an empty list
         pass # No code here yet
 
     def add(self, track):
         # Parameters:
-
+        #   track: string
         # Returns:
-
+        #   nothing
         # Side effects:
-
+        #   adds track to list
         pass # No code here yet
 
     def all(self):
         # Returns:
-
+        #   a list of the tracks added, in the order they were added
         # Side effects:
-
+        #   none
         pass # No code here yet
         ```
 
@@ -45,27 +45,38 @@ _Make a list of examples of how the class will behave in different situations._
 # EXAMPLE
 
 """
-Given a name and a task
-#remind reminds the user to do the task
+Given no tracks added
+#all returns an empty list
 """
-reminder = Reminder("Kay")
-reminder.remind_me_to("Walk the dog")
-reminder.remind() # => "Walk the dog, Kay!"
+myplaylist = Playlist()
+myplaylist.all() # => []
 
 """
-Given a name and no task
-#remind raises an exception
+Given one track added
+#all returns a list containing that track
 """
-reminder = Reminder("Kay")
-reminder.remind() # raises an error with the message "No task set."
+myplaylist = Playlist()
+myplaylist.add("Jingle Bells")
+myplaylist.all() # => ["Jingle Bells"]
 
 """
-Given a name and an empty task
-#remind still reminds the user to do the task, even though it looks odd
+Given a few tracks added
+#all returns them in the order they were added
 """
-reminder = Reminder("Kay")
-reminder.remind_me_to("")
-reminder.remind() # => ", Kay!"
+myplaylist = Playlist()
+myplaylist.add("Jingle Bells")
+myplaylist.add("White Christmas")
+myplaylist.add("All I Want for Christmas")
+myplaylist.all() # => ["Jingle Bells", "White Christmas", "All I Want for Christmas"]
+
+"""
+Given the same track is added twice
+#all lists it twice, since each play is recorded
+"""
+myplaylist = Playlist()
+myplaylist.add("Jingle Bells")
+myplaylist.add("Jingle Bells")
+myplaylist.all() # => ["Jingle Bells", "Jingle Bells"]
 ```
 
 _Encode each example as a test. You can add to the above list as you go._
